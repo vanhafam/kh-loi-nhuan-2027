@@ -1,8 +1,9 @@
 ---
 name: leg-cbtt
-description: Công bố thông tin (CBTT) cho Vinatex — công ty đại chúng niêm yết HNX. Trigger: CBTT, công bố thông tin, báo cáo thường niên, sự kiện CBTT, giao dịch cổ phiếu nội bộ.
-agents: [LEG-CAPITAL, LEG-COMPLY]
-law_refs: [Luật CK 2019 Điều 120-127, Nghị định 155/2020/NĐ-CP, Thông tư 96/2020/TT-BTC, Quy chế HNX, Thông tư 99/2025/TT-BTC]
+description: "Công bố thông tin (CBTT) cho Vinatex — công ty đại chúng niêm yết HNX. Trigger: CBTT, công bố thông tin, báo cáo thường niên, sự kiện CBTT, giao dịch cổ phiếu nội bộ."
+metadata:
+  agents: ["LEG-CAPITAL", "LEG-COMPLY"]
+  law_refs: ["Luật CK 2019 Điều 120-127", "Nghị định 155/2020/NĐ-CP", "Thông tư 96/2020/TT-BTC", "Quy chế HNX", "Thông tư 99/2025/TT-BTC"]
 ---
 
 # leg-cbtt — Công bố Thông tin (CBTT)

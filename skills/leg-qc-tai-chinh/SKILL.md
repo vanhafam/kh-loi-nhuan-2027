@@ -1,8 +1,9 @@
 ---
 name: leg-qc-tai-chinh
-description: Soạn thảo Quy chế tài chính Tập đoàn Vinatex — quản lý vốn, đầu tư, lợi nhuận. Trigger: quy chế tài chính, quản lý vốn, phân phối lợi nhuận, đầu tư tài chính.
-agents: [LEG-DRAFT]
-law_refs: [Nghị định 10/2019/NĐ-CP, Thông tư 36/2021/TT-BTC, NQ 05/2023, Luật DN 2020, Thông tư 99/2025/TT-BTC (chế độ kế toán DN, từ 01/01/2026), Thông tư 133/2016/TT-BTC sửa đổi TT 46/2025/TT-BTC]
+description: "Soạn thảo Quy chế tài chính Tập đoàn Vinatex — quản lý vốn, đầu tư, lợi nhuận. Trigger: quy chế tài chính, quản lý vốn, phân phối lợi nhuận, đầu tư tài chính."
+metadata:
+  agents: ["LEG-DRAFT"]
+  law_refs: ["Nghị định 10/2019/NĐ-CP", "Thông tư 36/2021/TT-BTC", "NQ 05/2023", "Luật DN 2020", "Thông tư 99/2025/TT-BTC (chế độ kế toán DN", "từ 01/01/2026)", "Thông tư 133/2016/TT-BTC sửa đổi TT 46/2025/TT-BTC"]
 ---
 
 # leg-qc-tai-chinh — Quy chế Tài chính Tập đoàn

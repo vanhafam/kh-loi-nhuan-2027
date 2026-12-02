@@ -1,8 +1,9 @@
 ---
 name: leg-ma-von
-description: Pháp lý M&A, thoái vốn, góp vốn tại DN thành viên Vinatex. Trigger: M&A, thoái vốn, mua bán vốn, góp vốn, sáp nhập, mua lại công ty.
-agents: [LEG-CAPITAL]
-law_refs: [Luật ĐT 2020, Luật DN 2020 Điều 196-201, Luật CT 2018 Điều 33, Luật CK 2019, QĐ 62/2023 SCIC, Thông tư 99/2025/TT-BTC (chế độ kế toán DN, từ 01/01/2026), Thông tư 133/2016/TT-BTC sửa đổi TT 46/2025/TT-BTC]
+description: "Pháp lý M&A, thoái vốn, góp vốn tại DN thành viên Vinatex. Trigger: M&A, thoái vốn, mua bán vốn, góp vốn, sáp nhập, mua lại công ty."
+metadata:
+  agents: ["LEG-CAPITAL"]
+  law_refs: ["Luật ĐT 2020", "Luật DN 2020 Điều 196-201", "Luật CT 2018 Điều 33", "Luật CK 2019", "QĐ 62/2023 SCIC", "Thông tư 99/2025/TT-BTC (chế độ kế toán DN", "từ 01/01/2026)", "Thông tư 133/2016/TT-BTC sửa đổi TT 46/2025/TT-BTC"]
 ---
 
 # leg-ma-von — M&A / Mua bán Vốn / Thoái vốn

@@ -1,8 +1,9 @@
 ---
 name: leg-tuanthu
-description: Rà soát tuân thủ nhanh (checklist 5 điểm) trước khi ký/ban hành văn bản. Trigger: kiểm tra trước ký, tuân thủ, checklist pháp lý, review nhanh văn bản.
-agents: [LEG-ROUTER, LEG-GOVN, LEG-DRAFT, LEG-CONTRACT, LEG-CAPITAL, LEG-COMPLY, LEG-CRITIC]
-law_refs: [NQ 05/2023, Luật DN 2020 Điều 167, Nghị định 155/2020, Điều lệ VGT, Thông tư 99/2025/TT-BTC]
+description: "Rà soát tuân thủ nhanh (checklist 5 điểm) trước khi ký/ban hành văn bản. Trigger: kiểm tra trước ký, tuân thủ, checklist pháp lý, review nhanh văn bản."
+metadata:
+  agents: ["LEG-ROUTER", "LEG-GOVN", "LEG-DRAFT", "LEG-CONTRACT", "LEG-CAPITAL", "LEG-COMPLY", "LEG-CRITIC"]
+  law_refs: ["NQ 05/2023", "Luật DN 2020 Điều 167", "Nghị định 155/2020", "Điều lệ VGT", "Thông tư 99/2025/TT-BTC"]
 ---
 
 # leg-tuanthu — Rà soát Tuân thủ Nhanh

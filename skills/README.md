@@ -14,4 +14,4 @@ Nguồn tri thức: "Sổ tay định khoản kế toán 2026" (12 trang, TT 99/
 | leg-tu-caithien | RC-08; Law Refresh TT 200 → TT 99 |
 | leg-consultant | Routing sang skill tài chính; LEG-CRITIC kiểm tra Điểm 6 |
 
-Cài đặt: tải file `.zip` trong `skills-dist/` lên claude.ai → Settings → Capabilities → Skills (thay bản cũ cùng tên).
+Cài đặt: mở file `.skill` trong `skills-dist/` lên claude.ai → Settings → Capabilities → Skills hoặc bấm nút "Save skill" khi file được gửi trong Claude (thay bản cũ cùng tên).

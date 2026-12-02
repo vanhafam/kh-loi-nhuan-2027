@@ -1,8 +1,9 @@
 ---
 name: leg-search-vbpl
-description: Tra cứu và xác minh hiệu lực văn bản pháp luật từ nguồn chính thống (Tier A-D). Trigger: tìm VBPL, kiểm tra hiệu lực, tra cứu NĐ/TT/QĐ, xác minh số hiệu văn bản.
-agents: [LEG-SEARCH, LEG-CRITIC, LEG-ROUTER]
-law_refs: [vbpl.vn, congbao.chinhphu.vn, ssc.gov.vn, hnx.vn, scic.com.vn, thuvienphapluat.vn]
+description: "Tra cứu và xác minh hiệu lực văn bản pháp luật từ nguồn chính thống (Tier A-D). Trigger: tìm VBPL, kiểm tra hiệu lực, tra cứu NĐ/TT/QĐ, xác minh số hiệu văn bản."
+metadata:
+  agents: ["LEG-SEARCH", "LEG-CRITIC", "LEG-ROUTER"]
+  law_refs: ["vbpl.vn", "congbao.chinhphu.vn", "ssc.gov.vn", "hnx.vn", "scic.com.vn", "thuvienphapluat.vn"]
 ---
 
 # leg-search-vbpl — Tra cứu & Xác minh VBPL

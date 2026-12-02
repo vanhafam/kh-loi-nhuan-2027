@@ -1,8 +1,9 @@
 ---
 name: leg-tu-caithien
-description: Cơ chế tự cải thiện liên tục cho các agent pháp lý — thu thập phản hồi từ LEG-CRITIC và người dùng, phát hiện VBPL hết hiệu lực, nhận diện pattern lỗi, đề xuất cập nhật skill files.
-agents: [LEG-ROUTER, LEG-SEARCH, LEG-GOVN, LEG-DRAFT, LEG-CONTRACT, LEG-CAPITAL, LEG-COMPLY, LEG-CRITIC]
-law_refs: []
+description: "Cơ chế tự cải thiện liên tục cho các agent pháp lý — thu thập phản hồi từ LEG-CRITIC và người dùng, phát hiện VBPL hết hiệu lực, nhận diện pattern lỗi, đề xuất cập nhật skill files."
+metadata:
+  agents: ["LEG-ROUTER", "LEG-SEARCH", "LEG-GOVN", "LEG-DRAFT", "LEG-CONTRACT", "LEG-CAPITAL", "LEG-COMPLY", "LEG-CRITIC"]
+  law_refs: []
 ---
 
 # leg-tu-caithien — Tự Cải Thiện Liên Tục
