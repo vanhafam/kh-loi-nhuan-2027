@@ -1,18 +1,16 @@
 # Quy tắc làm việc với repo này
 
-## Nguyên tắc lưu skill 2 nơi (bắt buộc)
+## Nguyên tắc lưu skill 2 nơi (bắt buộc — yêu cầu của người dùng)
 
-Mỗi khi tạo mới hoặc cập nhật skill, luôn lưu ở **cả 2 nơi**:
+Mỗi khi tạo mới hoặc cập nhật skill, **luôn lưu file skill vào cả 2 nơi trên máy tính của người dùng**:
 
-1. **GitHub (bản nguồn, có lịch sử):**
-   - Thư mục nguồn: `skills/<tên-skill>/SKILL.md` (+ `references/` nếu có)
-   - Gói cài đặt: `skills-dist/<tên-skill>.skill`
-   - Cập nhật bảng thay đổi trong `skills/README.md`, rồi commit và push.
+1. **Ổ D** — đường dẫn: `D:\<CHƯA XÁC NHẬN — hỏi người dùng>`
+2. **OneDrive** — đường dẫn: `<CHƯA XÁC NHẬN — hỏi người dùng>`
 
-2. **claude.ai Skills (bản đang chạy):**
-   - Đóng gói bằng `package_skill.py` của skill-creator thành file `.skill`
-   - Gửi file `.skill` cho người dùng (SendUserFile) để họ bấm **Save skill**
-   - Giữ nguyên tên skill cũ (không thêm -v2), để ghi đè đúng bản đang dùng.
+Cách làm:
+- Phiên cloud không truy cập được ổ D/OneDrive. Phải kết nối máy người dùng (Remote Control: `list_computer_folders` → `request_computer_folder`), hoặc làm việc trong phiên chạy trên máy (Claude Desktop / `claude remote-control`).
+- Không kết nối được → gửi file `.skill` + thư mục skill cho người dùng, **nói rõ "chưa lưu vào ổ D và OneDrive"**, không báo là đã xong.
+- Ngoài 2 nơi trên, vẫn: cài lên claude.ai bằng file `.skill` (Save skill) và giữ bản trong repo `skills/`, `skills-dist/`.
 
 Lưu ý:
 - Bản skill trong `/root/.claude/skills/synced/` chỉ là **bản sao chỉ đọc**; sửa ở đó không lưu lên tài khoản.
