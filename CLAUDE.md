@@ -2,15 +2,18 @@
 
 ## Nguyên tắc lưu skill 2 nơi (bắt buộc — yêu cầu của người dùng)
 
-Mỗi khi tạo mới hoặc cập nhật skill, **luôn lưu file skill vào cả 2 nơi trên máy tính của người dùng**:
+Quy tắc người dùng (chốt 09/10/2026): **"1 skill = 1 bản, lưu 2 nơi: máy + OneDrive"**; nếu 2 bản khác nhau → chọn bản đầy đủ hơn.
 
-1. **Ổ D** — đường dẫn: `D:\<CHƯA XÁC NHẬN — hỏi người dùng>`
-2. **OneDrive** — đường dẫn: `<CHƯA XÁC NHẬN — hỏi người dùng>`
+1. **Máy tính (bản gốc Claude Code dùng):** `%USERPROFILE%\.claude\skills\<tên-skill>\`
+2. **OneDrive (bản sao lưu):** `D:\ONEDRIVE_...\OneDrive - VINATEX\...\AI Agent\Skill set\Claude Code - Sao luu\skills\`
+   — tự đồng bộ bằng hook `Stop` trên máy (script `backup_claude_sharepoint.py`) sau mỗi lượt; chỉ cần đưa skill về nơi 1.
 
-Cách làm:
-- Phiên cloud không truy cập được ổ D/OneDrive. Phải kết nối máy người dùng (Remote Control: `list_computer_folders` → `request_computer_folder`), hoặc làm việc trong phiên chạy trên máy (Claude Desktop / `claude remote-control`).
-- Không kết nối được → gửi file `.skill` + thư mục skill cho người dùng, **nói rõ "chưa lưu vào ổ D và OneDrive"**, không báo là đã xong.
-- Ngoài 2 nơi trên, vẫn: cài lên claude.ai bằng file `.skill` (Save skill) và giữ bản trong repo `skills/`, `skills-dist/`.
+Bản trên claude.ai: giữ nhưng cập nhật (gói bằng `dong_goi_skill_claude_ai.py` trên máy, hoặc file `.skill` → Save skill).
+
+Cách làm từ phiên cloud:
+- Phiên cloud **không** truy cập được ổ C/D. Phải hoàn tất trong phiên chạy trên máy (Terminal / Claude Desktop), lấy file từ nhánh GitHub của phiên cloud.
+- **Không ghi đè mù** skill trên máy: bản trên máy có thể mới hơn bản claude.ai (vd leg-* đã nâng cấp trên máy). Phải gộp (merge) phần thay đổi.
+- Chưa hoàn tất trên máy → báo rõ "chưa lưu vào máy + OneDrive".
 
 Lưu ý:
 - Bản skill trong `/root/.claude/skills/synced/` chỉ là **bản sao chỉ đọc**; sửa ở đó không lưu lên tài khoản.
