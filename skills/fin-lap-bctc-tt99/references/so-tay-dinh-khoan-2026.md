@@ -4,7 +4,7 @@
 > **Căn cứ:** Thông tư 99/2025/TT-BTC (chế độ kế toán DN, thay thế TT 200/2014, hiệu lực từ 01/01/2026); Thông tư 133/2016/TT-BTC (DNNVV, sửa đổi bởi TT 46/2025/TT-BTC).
 > **Phạm vi:** nghiệp vụ phổ biến; kê khai thường xuyên; thuế GTGT theo phương pháp khấu trừ; TK 133 chỉ ghi phần đủ điều kiện khấu trừ.
 > **Quy ước:** "N" = Nợ, "C" = Có. Dấu "/" = chọn TK phù hợp theo nghiệp vụ.
-> **Lưu ý:** các mục đánh dấu ⚠️ ở cuối file là điểm cần đối chiếu văn bản gốc trước khi dùng cho bút toán thực tế (xem Phần 15).
+> **Lưu ý:** các điểm từng đánh dấu ⚠️ đã đối chiếu văn bản gốc ngày 02/12/2026 — xem "Kết quả đối chiếu văn bản gốc" cuối Phần 15. Cột TT 133 là vận dụng theo nội dung tài khoản (TT 133 không quy định bút toán chi tiết).
 
 ---
 
@@ -31,7 +31,7 @@
 | Tiền đang chuyển đã đến | N 112/331 (tùy nghiệp vụ) · C 113 | Ghi nhận theo chứng từ xác nhận và TK theo dõi đã sử dụng; không ghi trùng | Giấy báo Có/Nợ; đối chiếu NH |
 | Thiếu quỹ chờ xử lý | N 1381 · C 111 | N 1381 · C 111 | Biên bản kiểm kê; xác minh; quyết định xử lý |
 | Thừa quỹ chờ xử lý | N 111 · C 3381 | N 111 · C 3381 | Biên bản kiểm kê; xác minh; quyết định xử lý |
-| Cuối tháng còn chênh lệch NH chưa rõ nguyên nhân | Sổ KT > sao kê: N 138 · C 112. Sổ KT < sao kê: N 112 · C 338. Khi rõ nguyên nhân: điều chỉnh | Sổ KT > sao kê: N 1381 · C 112. Sổ KT < sao kê: N 112 · C 3381. Khi rõ: điều chỉnh ⚠️ | Sao kê; bảng đối chiếu; chứng từ điều chỉnh |
+| Cuối tháng còn chênh lệch NH chưa rõ nguyên nhân | Sổ KT > sao kê: N 138 · C 112. Sổ KT < sao kê: N 112 · C 338 (TT 99 chỉ ghi TK cấp 1 — PL II, TK 112 mục 1.b). Khi rõ nguyên nhân: điều chỉnh | Sổ KT > sao kê: N 1381 · C 112. Sổ KT < sao kê: N 112 · C 3381 (TT 133 TK 112 ghi rõ 1381/3381). Khi rõ: điều chỉnh | Sao kê; bảng đối chiếu; chứng từ điều chỉnh |
 
 ## 3. TẠM ỨNG – HOÀN ỨNG
 
@@ -90,7 +90,7 @@
 | Mua TSCĐ dùng ngay | N 211/213 · N 1332 · C 111/112/331 | N 2111/2113 · N 1332 · C 111/112/331 | Hợp đồng; hóa đơn; bàn giao; hồ sơ nguyên giá |
 | Mua qua lắp đặt, xây dựng | N 2411/2412 · N 1332 · C 111/112/331. Hoàn thành: N 211/213 · C 241 | N 2411/2412 · N 1332 · C 111/112/331. Hoàn thành: N 211 · C 241 | Hồ sơ đầu tư; nghiệm thu; quyết toán |
 | Trích khấu hao | N 623/627/641/642 · C 214 | N 154/6421/6422 · C 214 | Hồ sơ TSCĐ; bảng tính khấu hao |
-| Sửa chữa định kỳ đủ điều kiện phân bổ nhiều kỳ (chưa trích trước) | N **2413** · N 1332 · C TK liên quan. Hoàn thành: N 242 · C 2413 | N 2413 · N 1331 · C TK liên quan. Hoàn thành: N 242 · C 2413 ⚠️ | Kế hoạch; dự toán; nghiệm thu; bảng phân bổ |
+| Sửa chữa định kỳ đủ điều kiện phân bổ nhiều kỳ (chưa trích trước) | N **2413** · N 1332 · C TK liên quan. Hoàn thành: N 242 · C 2413 (TT 99 PL II, TK 241 mục 3.3.a) | N 2413 · N **1332** · C TK liên quan. Hoàn thành: N 242 · C 2413 (vận dụng — TT 133 không quy định bút toán; 1332 = thuế GTGT của quá trình đầu tư, mua sắm TSCĐ, thống nhất với TT 99) | Kế hoạch; dự toán; nghiệm thu; bảng phân bổ |
 | Nâng cấp TSCĐ đủ điều kiện tăng nguyên giá | N **2414** · N 1332 · C TK liên quan. Hoàn thành: N 211/213 · C 2414 | N 2413 · N 1332 · C TK liên quan. Hoàn thành: N 211 · C 2413 | Quyết định; nghiệm thu; hồ sơ tăng nguyên giá |
 | Thanh lý, nhượng bán TSCĐ | N 214 (hao mòn) · N 811 (GTCL) · C 211/213. Thu/phải thu: N 111/112/131 · C 711 · C 33311 (nếu phát sinh) | N 214 · N 811 · C 211. Thu: N 111/112/131 · C 711 · C 33311 | Quyết định; biên bản; hóa đơn; chứng từ thu chi |
 | Thay đổi thời gian sử dụng hợp lệ | Tính lại khấu hao từ thời điểm thay đổi theo quy định. N TK chi phí phù hợp · C 214 | Như TT 99 | Hồ sơ kỹ thuật; quyết định; bảng tính mới |
@@ -140,7 +140,7 @@
 | Nghiệp vụ | TT 99/2025 | TT 133 | Hồ sơ lưu |
 |---|---|---|---|
 | Lãi tiền gửi thanh toán / lãi đầu tư nhận trong kỳ (không thu hồi gốc) | Thu ngay (chưa ghi nhận): N 112 · C 515 | Như TT 99 | Sao kê; hợp đồng; bảng tính lãi |
-| Tiền gửi có kỳ hạn, cho vay nhận lãi sau (theo mệnh giá) | Định kỳ, kể cả kỳ cuối: N **128** · C 515. Đáo hạn thu gốc và lãi: N 112 · C 128 ⚠️ | Định kỳ: N **1388** · C 515. Thu gốc và lãi: N 112 · C 128 (gốc) · C 1388 (lãi) | Hợp đồng; bảng tính lãi; sao kê |
+| Tiền gửi có kỳ hạn, cho vay nhận lãi sau (theo mệnh giá) | Định kỳ, kể cả kỳ cuối: N **128** · C 515. Đáo hạn thu gốc và lãi: N 112 · C 128 (TT 99 PL II, TK 128 mục 3.1.1.b–c) | Định kỳ: N **1388** · C 515 (TT 133 TK 1388 gồm "phải thu các khoản cổ tức, lợi nhuận, tiền lãi"). Thu gốc và lãi: N 112 · C 128 (gốc) · C 1388 (lãi) | Hợp đồng; bảng tính lãi; sao kê |
 | Cổ tức, LN thuộc kỳ sau đầu tư, đủ ĐK ghi nhận | N 1388 · C 515. Khi thu: N 112 · C 1388 | Như TT 99 | Nghị quyết; hồ sơ đầu tư; chứng từ thu |
 | Bán chứng khoán, khoản đầu tư góp vốn có lãi (thu ngay, chưa trích DP) | N 111/112 · C 121/221/222/228 (giá vốn) · C 515 (lãi) | N 111/112 · C 121/228 (giá vốn) · C 515 | Hợp đồng; hồ sơ đầu tư; bảng giá vốn |
 | Chiết khấu thanh toán được hưởng | N 331 · C 515. Trả phần còn lại: N 331 · C 112 | Như TT 99 | Thỏa thuận; đối chiếu; chứng từ chi |
@@ -204,14 +204,20 @@
 | Thuế TNDN | 8211 (82111 / 82112) + 8212 | 821 |
 | Đầu tư dài hạn | 221 / 222 / 228 | 228 |
 | TSCĐ vô hình | 213 | 2113 (tiểu khoản của 211) |
-| Lãi dự thu tiền gửi có kỳ hạn | Ghi tăng 128 (theo sổ tay) | 1388 |
+| Lãi dự thu tiền gửi có kỳ hạn (nhận lãi sau) | Ghi tăng 128 (TT 99 PL II, TK 128 mục 3.1.1.b) | 1388 (TT 133, nội dung TK 1388) |
 | Mẫu BCTC | B01-DN "Báo cáo tình hình tài chính", B02/B03/B09-DN; không dùng F01-DNN | B01a/B01b-DNN, B02-DNN, B03-DNN (khuyến khích), B09-DNN, F01-DNN |
 
-### ⚠️ Điểm cần đối chiếu văn bản gốc trước khi áp dụng
+### Kết quả đối chiếu văn bản gốc (02/12/2026)
 
-1. **Chênh lệch NH chưa rõ nguyên nhân (mục 2):** sổ tay ghi TT 133 dùng 1381/3381. Theo thông lệ (TT 200 cũ và TT 133), chênh lệch chưa rõ nguyên nhân thường treo **1388/3388**; 1381/3381 dành cho tài sản thiếu/thừa chờ xử lý qua kiểm kê. Cần xác minh trước khi hạch toán.
-2. **Sửa chữa định kỳ TT 133 (mục 7):** sổ tay ghi N 1331, trong khi cột TT 99 ghi N 1332. Thuế GTGT của dịch vụ sửa chữa thường ghi 1331; 1332 dùng cho TSCĐ. Xác minh theo bản chất hóa đơn.
-3. **Lãi dự thu tiền gửi có kỳ hạn TT 99 (mục 11):** sổ tay ghi N 128 / C 515 (ghi tăng giá trị khoản đầu tư). Cần đối chiếu hướng dẫn TK 128 tại TT 99 — TT 200 cũ dùng 1388.
-4. **TK 3335 khấu trừ TNCN khi chia cổ tức** — áp dụng khi chi cho cá nhân; với tổ chức không khấu trừ.
+Nguồn: TT 99/2025/TT-BTC bản gốc `02 Tai chinh\05 Bieu mau\VBPL liên quan\99_2025_TT-BTC_565484.docx` (Phụ lục II); TT 133/2016/TT-BTC toàn văn trên thuvienphapluat.vn (bản cập nhật 08/07/2025, tài khoản trả phí — chưa đối chiếu phần sửa đổi của TT 46/2025).
+
+1. **Lãi tiền gửi có kỳ hạn / cho vay nhận lãi sau — TT 99: ĐÚNG N 128 · C 515.** PL II, TK 128 mục 3.1.1.b: "Đối với nhận lãi trước hoặc nhận lãi sau (kể cả kỳ đáo hạn), ghi: Nợ TK 128 … Có TK 515". Đáo hạn (mục 3.1.1.c): N 111/112 · C 128. Khác TT 200 (dùng 1388). Nhận lãi định kỳ thì N 111/112 · C 515. TT 133: **ĐÚNG N 1388 · C 515** — TK 1388 "Phản ánh các khoản phải thu … như: Phải thu các khoản cổ tức, lợi nhuận, tiền lãi"; TK 128 của TT 133 chỉ có kết cấu, không hướng dẫn ghi lãi vào 128.
+2. **Chênh lệch sổ kế toán với sao kê NH chưa rõ nguyên nhân cuối tháng:**
+   - TT 99 (PL II, TK 112 mục 1.b): ghi "bên Nợ Tài khoản 138 - Phải thu khác" / "bên Có Tài khoản 338 - Phải trả, phải nộp khác" — **chỉ nêu TK cấp 1**. Vì TT 99 định nghĩa 1381 = "tài sản thiếu chưa xác định rõ nguyên nhân, còn chờ quyết định xử lý" và 1388 = phải thu khác ngoài 1381/1383, đơn vị chọn chi tiết cấp 2 theo chính sách kế toán và áp dụng nhất quán (thông lệ: 1388/3388).
+   - TT 133 (TK 112): **ĐÚNG 1381/3381** — nguyên văn: "Số chênh lệch (nếu có) ghi vào bên Nợ TK 138 "Phải thu khác" (1381) … hoặc ghi vào bên Có TK 338 "Phải trả, phải nộp khác" (3381)". Nhận định cũ "TT 133 dùng 1388/3388" là SAI.
+3. **Thuế GTGT sửa chữa, bảo dưỡng định kỳ TSCĐ (2413) — TT 99: ĐÚNG 1332.** PL II, TK 241 mục 3.3.a: "Nợ TK 241 - XDCB dở dang (2413) … Nợ TK 133 - Thuế GTGT được khấu trừ (1332)". TK 1332 (TK 133): "thuế GTGT đầu vào của hoạt động đầu tư, mua sắm TSCĐ, BĐSĐT"; 1331 = vật tư, hàng hóa, dịch vụ mua ngoài. Sửa chữa thường xuyên không qua 2413 → hạch toán thẳng chi phí, thuế ghi 1331. TT 133: **không có bút toán chi tiết** (toàn văn TT 133 không có dòng "Nợ TK 133 …"; Điều về TK 241 chỉ có nguyên tắc và kết cấu, TK 2413 = sửa chữa lớn TSCĐ). TT 133 định nghĩa 1332 = "thuế GTGT đầu vào của quá trình đầu tư, mua sắm tài sản cố định" → sổ tay **vận dụng 1332** (sửa từ 1331) cho thống nhất với TT 99; đây là vận dụng, không phải quy định nguyên văn.
+4. **TK 332 "Phải trả cổ tức, lợi nhuận" — TT 99: TỒN TẠI.** PL II, TK 332: "Nợ TK 421 … Có TK 332" khi DN không có quyền từ chối chi trả; chi trả: N 332 · C 111/112. TT 99 **không có bút toán nguyên văn N 332 · C 3335**; bút toán khấu trừ TNCN suy từ TK 333 mục 3.6 (khấu trừ tại nguồn khi chi trả cho cá nhân) và chỉ tiêu LCTT "cổ tức, lợi nhuận đã trả" (kể cả thuế TNCN đã nộp thay chủ sở hữu). Việc chỉ khấu trừ với cổ đông cá nhân là quy định của pháp luật thuế TNCN, không phải TT 99.
+
+> Lưu ý chung TT 133: thông tư chỉ quy định nguyên tắc + kết cấu tài khoản, **không có phần "phương pháp kế toán" kèm bút toán** như TT 99/TT 200 — các bút toán cột TT 133 trong sổ tay là vận dụng theo nội dung tài khoản. Chưa đối chiếu sửa đổi của TT 46/2025/TT-BTC.
 
 > Khi gặp mâu thuẫn giữa sổ tay và văn bản gốc: **ưu tiên văn bản gốc**, gọi `leg-search-vbpl` để xác minh, và ghi chú trong output.

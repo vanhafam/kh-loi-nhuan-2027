@@ -1,7 +1,6 @@
 ---
 name: fin-lap-bctc-tt99
-description: |
-  Lập và soát Báo cáo tài chính theo Thông tư 99/2025/TT-BTC (thay TT 200/2014, áp dụng từ 01/01/2026) cho DN Vinatex; đối chiếu chế độ DNNVV TT 133/2016 (sửa đổi TT 46/2025). Quy trình: rà soát chứng từ → bút toán điều chỉnh, dự phòng → kết chuyển 911 → khóa sổ → lập B01-DN (Báo cáo tình hình tài chính), B02-DN, B03-DN, B09-DN → kiểm tra chéo. Kèm sổ tay định khoản 14 nhóm nghiệp vụ TT 99 vs TT 133 và hồ sơ lưu. MANDATORY TRIGGERS: lập BCTC, lập báo cáo tài chính TT 99, Thông tư 99, TT99, chuyển đổi TT 200 sang TT 99, khóa sổ cuối kỳ, bút toán kết chuyển, định khoản, hạch toán nghiệp vụ, tài khoản nào, bảng cân đối phát sinh, B01-DN, B02-DN, B03-DN, B09-DN, B01a-DNN, F01-DNN, TT 133, hồ sơ chứng từ lưu. TIẾNG VIỆT THUẦN. Do NOT use: phân tích sức khỏe tài chính/Z-Score/TFP (fin-rep-analyst), tham mưu chiến lược HĐQT (fin-advisor), soạn quy chế tài chính (leg-qc-tai-chinh), CBTT (leg-cbtt).
+description: "Lập và soát Báo cáo tài chính theo Thông tư 99/2025/TT-BTC (thay TT 200/2014, áp dụng từ 01/01/2026) cho DN Vinatex; đối chiếu chế độ DNNVV TT 133/2016 (sửa đổi TT 46/2025). Quy trình: rà soát chứng từ → bút toán điều chỉnh, dự phòng → kết chuyển 911 → khóa sổ → lập B01-DN (Báo cáo tình hình tài chính), B02-DN, B03-DN, B09-DN → kiểm tra chéo. Kèm sổ tay định khoản 14 nhóm nghiệp vụ TT 99 vs TT 133 và hồ sơ lưu. MANDATORY TRIGGERS: lập BCTC, lập báo cáo tài chính TT 99, Thông tư 99, TT99, chuyển đổi TT 200 sang TT 99, khóa sổ cuối kỳ, bút toán kết chuyển, định khoản, hạch toán nghiệp vụ, tài khoản nào, bảng cân đối phát sinh, B01-DN, B02-DN, B03-DN, B09-DN, B01a-DNN, F01-DNN, TT 133, hồ sơ chứng từ lưu. TIẾNG VIỆT THUẦN. Do NOT use: phân tích sức khỏe tài chính/Z-Score/TFP (fin-rep-analyst), tham mưu chiến lược HĐQT (fin-advisor), soạn quy chế tài chính (leg-qc-tai-chinh), CBTT (leg-cbtt).\n"
 ---
 
 # fin-lap-bctc-tt99 — Lập BCTC theo Thông tư 99/2025
@@ -199,3 +198,28 @@ Lưu ý:       [điều kiện ghi nhận, thuế GTGT, điểm ⚠️ nếu có
 ✓ "Chuyển số dư từ TT 200 sang TT 99"
 ✗ "Tính Z-Score cho đơn vị X" → fin-rep-analyst
 ✗ "Soạn quy chế phân phối lợi nhuận" → leg-qc-tai-chinh
+
+
+## Nguyên tắc toàn vẹn dữ liệu (bắt buộc — áp dụng toàn hệ thống Vinatex)
+
+1. **Không được bịa số liệu.** Nếu lấy số liệu từ sheet ẩn (hidden sheet) trong file Excel
+   (hoặc nguồn dữ liệu ẩn/không hiển thị mặc định tương tự ở định dạng khác), phải báo cho
+   Agent điều phối (orchestrator, nếu task được dispatch từ đó) và User để xác nhận mục tiêu
+   sử dụng nguồn đó trước khi dùng số liệu — không tự ý sử dụng.
+2. **Không được tự ý xóa dữ liệu đã có hoặc đang được xử lý**, dù nghi ngờ đó là dữ liệu sai
+   hay đúng. Phát hiện nghi vấn sai → báo cáo rõ và chờ xác nhận trước khi sửa/xóa/ghi đè,
+   không tự động thực hiện.
+3. **Khi đọc sheet ẩn trong file Excel**, nếu nhận thấy có thể nhặt được số liệu liên quan
+   Lưu chuyển tiền tệ (CF), Thuyết minh (TM), hoặc bất kỳ số liệu quan trọng khác ngoài phạm
+   vi task hiện tại — phải báo cho User biết, kể cả khi không được yêu cầu.
+4. **NGHIÊM CẤM ĐỘNG VÀO DỮ LIỆU LỊCH SỬ CỦA CÁC FILE BÁO CÁO TÀI CHÍNH CÁC KỲ TỪ NĂM 2025
+   VỀ TRƯỚC.** Dữ liệu các kỳ Q1-Q4 2019 → 2025 và Năm 2019 → Năm 2025 trong các file BCTC
+   (`03 BCTT TT99/*.xlsx`, `02 BCTC/*.xlsx`, `03 BCTC/*/*.xlsx|.pdf`, sheet BL/PL/CF/TM/Chi
+   tieu dieu chinh) là DATA LỊCH SỬ ĐÃ KHÓA — chỉ được ĐỌC, TUYỆT ĐỐI KHÔNG được ghi đè,
+   sửa, xoá, hoặc thay đổi bằng bất kỳ script/populate/formula-rewrite/COM operation nào.
+   Khi chạy populate.py, Excel COM Calculate, fix_pl_id30.py, apply_bl_stt_fix, hoặc bất kỳ
+   script nào có khả năng ghi đè cell — PHẢI scope chỉ vào cột kỳ hiện tại (Q1/2026 trở đi,
+   tức col 31 = AE trở về sau trong TT99 schema). Cell các kỳ ≤ 2025 chỉ được đọc, không ghi.
+   Nếu phát hiện dữ liệu lịch sử bị lệch so nguồn gốc (VD `02 BCTC/*.xlsx`), phải BÁO CÁO
+   cho User biết + chờ chỉ thị restore, KHÔNG tự động fix. Vi phạm rule này = data corruption
+   nghiêm trọng, cần dừng ngay + báo cáo.

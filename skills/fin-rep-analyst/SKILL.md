@@ -1,7 +1,6 @@
 ---
 name: fin-rep-analyst
-description: |
-  Phân tích Tài chính Vinatex – Analyst TCKT/cấp trung. Pipeline 4 tầng: (1) BCTC + Z-Score RAW/ADJUSTED (3 khoản) + TFP Solow Residual, (2) Thuyết minh BCTC 10 mục, (3) Rủi ro 5 loại, (4) Báo cáo điều hành tiếng Việt. MANDATORY TRIGGERS: phân tích BCTC, sức khoẻ tài chính, Health Check, Z-Score, Altman, VLĐ, DIO DSO DPO CCC, 48 KPI, DuPont, ROE ROA ROIC, EBITDA margin, FCF, TFP, Solow Residual, thuyết minh BCTC, hàng tồn kho, phải thu phải trả, rủi ro tỷ giá, bên liên quan, báo cáo điều hành tiếng Việt, định khoản TT 99/2025, TT 133, đọc số dư TK để soát BCTC. Trigger khi upload BCTC + "phân tích giúp". Tự phản biện 4 lớp (nhất quán BCTC + hợp lý chỉ tiêu + nguồn dẫn + nghi ngờ). TIẾNG VIỆT THUẦN. Do NOT use: phân cấp UQ (leg-phancap-uq), compliance (leg-tuanthu), DMRR (rmg-qtrr), tham mưu HĐQT (fin-advisor).
+description: "Phân tích Tài chính Vinatex – Analyst TCKT/cấp trung. Pipeline 4 tầng: (1) BCTC + Z-Score RAW/ADJUSTED (3 khoản) + TFP Solow Residual, (2) Thuyết minh BCTC 10 mục, (3) Rủi ro 5 loại, (4) Báo cáo điều hành tiếng Việt. MANDATORY TRIGGERS: phân tích BCTC, sức khoẻ tài chính, Health Check, Z-Score, Altman, VLĐ, DIO DSO DPO CCC, 48 KPI, DuPont, ROE ROA ROIC, EBITDA margin, FCF, TFP, Solow Residual, thuyết minh BCTC, hàng tồn kho, phải thu phải trả, rủi ro tỷ giá, bên liên quan, báo cáo điều hành tiếng Việt, định khoản TT 99/2025, TT 133, đọc số dư TK để soát BCTC. Trigger khi upload BCTC + \"phân tích giúp\". Tự phản biện 4 lớp (nhất quán BCTC + hợp lý chỉ tiêu + nguồn dẫn + nghi ngờ). TIẾNG VIỆT THUẦN. Do NOT use: phân cấp UQ (leg-phancap-uq), compliance (leg-tuanthu), DMRR (rmg-qtrr), tham mưu HĐQT (fin-advisor).\n"
 ---
 
 # Fin-Rep-Analyst — Bộ Phân Tích Báo Cáo Tài Chính Vinatex
@@ -642,8 +641,8 @@ Bảng đối chiếu chỉ số chính; lý giải chênh lệch trọng yếu.
 | Phát hiện quyết định vượt ngưỡng thẩm quyền | leg-phancap-uq | "Kiểm tra thẩm quyền quyết định đầu tư 80 tỷ" |
 | Cần rà soát tuân thủ văn bản đính kèm BCTC | leg-tuanthu | "Rà soát Tờ trình này trước khi trình HĐQT" |
 | Phát hiện Z-Score < 2, CFO âm → cần đưa vào DMRR | rmg-qtrr | "Đưa rủi ro tài chính nghiêm trọng vào danh mục QTRR" |
-| Cần lập/soát BCTC, bút toán điều chỉnh, khóa sổ theo TT 99 | fin-lap-bctc-tt99 | "Lập BCTC năm 2026 theo TT 99 từ bảng cân đối phát sinh" |
-| Cần xác minh hiệu lực TT 99/TT 133/TT 46 | leg-search-vbpl | "Kiểm tra hướng dẫn TK 128 tại TT 99/2025" |
+| Cần lập/soát BCTC, bút toán điều chỉnh, khóa sổ theo TT 99 | fin-lap-bctc-tt99 | "Lập BCTC năm 2026 theo TT 99 từ bảng cân đối phát sinh" |
+| Cần xác minh hiệu lực TT 99/TT 133/TT 46 | leg-search-vbpl | "Kiểm tra hướng dẫn TK 128 tại TT 99/2025" |
 
 ## Câu hỏi mẫu test trigger
 
@@ -653,8 +652,34 @@ Bảng đối chiếu chỉ số chính; lý giải chênh lệch trọng yếu.
 ✓ "TFP của Dệt May Huế năm nay so với năm trước"
 ✓ "Đọc BCTC này và cho tôi báo cáo điều hành tiếng Việt"
 ✓ "Phân tích rủi ro tài chính từ BCTC kiểm toán"
-✓ "Số dư TK 1388/3388 lớn bất thường nghĩa là gì?"
-✓ "Cổ tức phải trả theo TT 99 hạch toán TK nào?"
+✓ "Số dư TK 1388/3388 lớn bất thường nghĩa là gì?"
+✓ "Cổ tức phải trả theo TT 99 hạch toán TK nào?"
 ✗ "Ai có thẩm quyền ký hợp đồng 150 tỷ?" → leg-phancap-uq
 ✗ "Chuẩn bị Briefing Book cho HĐQT" → fin-advisor
 ✗ "Gap Analysis rủi ro đơn vị X" → rmg-qtrr
+
+
+
+## Nguyên tắc toàn vẹn dữ liệu (bắt buộc — áp dụng toàn hệ thống Vinatex)
+
+1. **Không được bịa số liệu.** Nếu lấy số liệu từ sheet ẩn (hidden sheet) trong file Excel
+   (hoặc nguồn dữ liệu ẩn/không hiển thị mặc định tương tự ở định dạng khác), phải báo cho
+   Agent điều phối (orchestrator, nếu task được dispatch từ đó) và User để xác nhận mục tiêu
+   sử dụng nguồn đó trước khi dùng số liệu — không tự ý sử dụng.
+2. **Không được tự ý xóa dữ liệu đã có hoặc đang được xử lý**, dù nghi ngờ đó là dữ liệu sai
+   hay đúng. Phát hiện nghi vấn sai → báo cáo rõ và chờ xác nhận trước khi sửa/xóa/ghi đè,
+   không tự động thực hiện.
+3. **Khi đọc sheet ẩn trong file Excel**, nếu nhận thấy có thể nhặt được số liệu liên quan
+   Lưu chuyển tiền tệ (CF), Thuyết minh (TM), hoặc bất kỳ số liệu quan trọng khác ngoài phạm
+   vi task hiện tại — phải báo cho User biết, kể cả khi không được yêu cầu.
+4. **NGHIÊM CẤM ĐỘNG VÀO DỮ LIỆU LỊCH SỬ CỦA CÁC FILE BÁO CÁO TÀI CHÍNH CÁC KỲ TỪ NĂM 2025
+   VỀ TRƯỚC.** Dữ liệu các kỳ Q1-Q4 2019 → 2025 và Năm 2019 → Năm 2025 trong các file BCTC
+   (`03 BCTT TT99/*.xlsx`, `02 BCTC/*.xlsx`, `03 BCTC/*/*.xlsx|.pdf`, sheet BL/PL/CF/TM/Chi
+   tieu dieu chinh) là DATA LỊCH SỬ ĐÃ KHÓA — chỉ được ĐỌC, TUYỆT ĐỐI KHÔNG được ghi đè,
+   sửa, xoá, hoặc thay đổi bằng bất kỳ script/populate/formula-rewrite/COM operation nào.
+   Khi chạy populate.py, Excel COM Calculate, fix_pl_id30.py, apply_bl_stt_fix, hoặc bất kỳ
+   script nào có khả năng ghi đè cell — PHẢI scope chỉ vào cột kỳ hiện tại (Q1/2026 trở đi,
+   tức col 31 = AE trở về sau trong TT99 schema). Cell các kỳ ≤ 2025 chỉ được đọc, không ghi.
+   Nếu phát hiện dữ liệu lịch sử bị lệch so nguồn gốc (VD `02 BCTC/*.xlsx`), phải BÁO CÁO
+   cho User biết + chờ chỉ thị restore, KHÔNG tự động fix. Vi phạm rule này = data corruption
+   nghiêm trọng, cần dừng ngay + báo cáo.

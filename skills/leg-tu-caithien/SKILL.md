@@ -1,9 +1,16 @@
 ---
 name: leg-tu-caithien
-description: "Cơ chế tự cải thiện liên tục cho các agent pháp lý — thu thập phản hồi từ LEG-CRITIC và người dùng, phát hiện VBPL hết hiệu lực, nhận diện pattern lỗi, đề xuất cập nhật skill files."
-metadata:
-  agents: ["LEG-ROUTER", "LEG-SEARCH", "LEG-GOVN", "LEG-DRAFT", "LEG-CONTRACT", "LEG-CAPITAL", "LEG-COMPLY", "LEG-CRITIC"]
-  law_refs: []
+description: Cơ chế tự cải thiện liên tục cho các agent pháp lý — thu thập phản hồi từ LEG-CRITIC và người dùng, phát hiện VBPL hết hiệu lực, nhận diện pattern lỗi, đề xuất cập nhật skill files.
+agents:
+- LEG-ROUTER
+- LEG-SEARCH
+- LEG-GOVN
+- LEG-DRAFT
+- LEG-CONTRACT
+- LEG-CAPITAL
+- LEG-COMPLY
+- LEG-CRITIC
+law_refs: []
 ---
 
 # leg-tu-caithien — Tự Cải Thiện Liên Tục
@@ -48,3 +55,28 @@ Kích hoạt: pattern count cùng root cause ≥3.
 - KHÔNG ghi PII vào improvement log
 - Ưu tiên corrections từ pháp chế Vinatex
 - Improvement log là nội bộ VGT — không chia sẻ ra ngoài
+
+
+## Nguyên tắc toàn vẹn dữ liệu (bắt buộc — áp dụng toàn hệ thống Vinatex)
+
+1. **Không được bịa số liệu.** Nếu lấy số liệu từ sheet ẩn (hidden sheet) trong file Excel
+   (hoặc nguồn dữ liệu ẩn/không hiển thị mặc định tương tự ở định dạng khác), phải báo cho
+   Agent điều phối (orchestrator, nếu task được dispatch từ đó) và User để xác nhận mục tiêu
+   sử dụng nguồn đó trước khi dùng số liệu — không tự ý sử dụng.
+2. **Không được tự ý xóa dữ liệu đã có hoặc đang được xử lý**, dù nghi ngờ đó là dữ liệu sai
+   hay đúng. Phát hiện nghi vấn sai → báo cáo rõ và chờ xác nhận trước khi sửa/xóa/ghi đè,
+   không tự động thực hiện.
+3. **Khi đọc sheet ẩn trong file Excel**, nếu nhận thấy có thể nhặt được số liệu liên quan
+   Lưu chuyển tiền tệ (CF), Thuyết minh (TM), hoặc bất kỳ số liệu quan trọng khác ngoài phạm
+   vi task hiện tại — phải báo cho User biết, kể cả khi không được yêu cầu.
+4. **NGHIÊM CẤM ĐỘNG VÀO DỮ LIỆU LỊCH SỬ CỦA CÁC FILE BÁO CÁO TÀI CHÍNH CÁC KỲ TỪ NĂM 2025
+   VỀ TRƯỚC.** Dữ liệu các kỳ Q1-Q4 2019 → 2025 và Năm 2019 → Năm 2025 trong các file BCTC
+   (`03 BCTT TT99/*.xlsx`, `02 BCTC/*.xlsx`, `03 BCTC/*/*.xlsx|.pdf`, sheet BL/PL/CF/TM/Chi
+   tieu dieu chinh) là DATA LỊCH SỬ ĐÃ KHÓA — chỉ được ĐỌC, TUYỆT ĐỐI KHÔNG được ghi đè,
+   sửa, xoá, hoặc thay đổi bằng bất kỳ script/populate/formula-rewrite/COM operation nào.
+   Khi chạy populate.py, Excel COM Calculate, fix_pl_id30.py, apply_bl_stt_fix, hoặc bất kỳ
+   script nào có khả năng ghi đè cell — PHẢI scope chỉ vào cột kỳ hiện tại (Q1/2026 trở đi,
+   tức col 31 = AE trở về sau trong TT99 schema). Cell các kỳ ≤ 2025 chỉ được đọc, không ghi.
+   Nếu phát hiện dữ liệu lịch sử bị lệch so nguồn gốc (VD `02 BCTC/*.xlsx`), phải BÁO CÁO
+   cho User biết + chờ chỉ thị restore, KHÔNG tự động fix. Vi phạm rule này = data corruption
+   nghiêm trọng, cần dừng ngay + báo cáo.
